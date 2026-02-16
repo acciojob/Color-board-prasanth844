@@ -9,14 +9,14 @@ body {
 
 .container {
     display: grid;
-    grid-template-columns: repeat(40, 1fr);
+    grid-template-columns: repeat(40, 20px);
     gap: 4px;
+    width: max-content;
 }
 
 .square {
     width: 20px;
     height: 20px;
-
-    background-color: #1d1d1d;
+    background-color: rgb(29, 29, 29);
     transition: background-color 1s ease;
 }

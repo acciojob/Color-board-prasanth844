@@ -2,32 +2,25 @@ const container = document.getElementById("board");
 const SQUARES = 800;
 
 const colors = [
-    "#e74c3c",
-    "#8e44ad",
-    "#3498db",
-    "#e67e22",
-    "#2ecc71"
+    "rgb(231, 76, 60)",
+    "rgb(142, 68, 173)",
+    "rgb(52, 152, 219)",
+    "rgb(230, 126, 34)",
+    "rgb(46, 204, 113)"
 ];
 
 for (let i = 0; i < SQUARES; i++) {
     const square = document.createElement("div");
     square.classList.add("square");
 
-    square.addEventListener("mouseover", () => setColor(square));
-    square.addEventListener("mouseout", () => removeColor(square));
+    square.addEventListener("mouseover", () => {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        square.style.backgroundColor = color;
+
+        setTimeout(() => {
+            square.style.backgroundColor = "rgb(29, 29, 29)";
+        }, 2000);
+    });
 
     container.appendChild(square);
-}
-
-function setColor(element) {
-    const color = getRandomColor();
-    element.style.backgroundColor = color;
-}
-
-function removeColor(element) {
-    element.style.backgroundColor = "#1d1d1d";
-}
-
-function getRandomColor() {
-    return colors[Math.floor(Math.random() * colors.length)];
 }
