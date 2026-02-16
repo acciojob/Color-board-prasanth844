@@ -1,29 +1,30 @@
-const container = document.getElementById("board");
-const TOTAL = 800;
+const container = document.getElementById('container');
+const colors = ['#e74c3c', '#8e44ad', '#3498db', '#e67e22', '#2ecc71', '#f1c40f'];
+const SQUARES = 800;
 
-const colors = [
-    "rgb(231, 76, 60)",
-    "rgb(142, 68, 173)",
-    "rgb(52, 152, 219)",
-    "rgb(230, 126, 34)",
-    "rgb(46, 204, 113)"
-];
+for (let i = 0; i < SQUARES; i++) {
+  const square = document.createElement('div');
+  square.classList.add('square');
 
-for (let i = 0; i < TOTAL; i++) {
-    const square = document.createElement("div");
-    square.className = "square";
+  // Add listeners for hover behavior
+  square.addEventListener('mouseover', () => setColor(square));
+  square.addEventListener('mouseout', () => removeColor(square));
 
-    /* ✅ INLINE default background (CRITICAL for Cypress) */
-    square.style.backgroundColor = "rgb(29, 29, 29)";
+  container.appendChild(square);
+}
 
-    square.addEventListener("mouseover", () => {
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        square.style.backgroundColor = color;
+function setColor(element) {
+  const color = getRandomColor();
+  element.style.background = color;
+  element.style.boxShadow = `0 0 2px ${color}, 0 0 10px ${color}`;
+}
 
-        setTimeout(() => {
-            square.style.backgroundColor = "rgb(29, 29, 29)";
-        }, 1000);
-    });
+function removeColor(element) {
+  // Reset back to default after 1 second
+  element.style.background = '#1d1d1d';
+  element.style.boxShadow = '0 0 2px #000';
+}
 
-    container.appendChild(square);
+function getRandomColor() {
+  return colors[Math.floor(Math.random() * colors.length)];
 }

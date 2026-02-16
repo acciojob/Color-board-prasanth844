@@ -1,21 +1,31 @@
 body {
-    background-color: #111;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+  background-color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
 }
 
 .container {
-    display: grid;
-    grid-template-columns: repeat(40, 20px); /* FIXED */
-    gap: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 400px; /* Adjust based on square size */
 }
 
 .square {
-    width: 20px;
-    height: 20px;
-    background-color: rgb(29, 29, 29);
-    transition: background-color 1s ease;
+  background-color: #1d1d1d;
+  box-shadow: 0 0 2px #000;
+  height: 16px;
+  width: 16px;
+  margin: 2px;
+  /* This transition makes the fade-out smooth */
+  transition: 2s ease; 
+}
+
+.square:hover {
+  /* This ensures the color change is instant when the mouse enters */
+  transition: 0s;
 }
