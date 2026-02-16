@@ -9,9 +9,8 @@ body {
 
 .container {
     display: grid;
-    grid-template-columns: repeat(40, 20px);
+    grid-template-columns: repeat(40, 20px); /* FIXED */
     gap: 4px;
-    width: max-content;
 }
 
 .square {

@@ -1,5 +1,5 @@
 const container = document.getElementById("board");
-const SQUARES = 800;
+const TOTAL = 800;
 
 const colors = [
     "rgb(231, 76, 60)",
@@ -9,9 +9,12 @@ const colors = [
     "rgb(46, 204, 113)"
 ];
 
-for (let i = 0; i < SQUARES; i++) {
+for (let i = 0; i < TOTAL; i++) {
     const square = document.createElement("div");
-    square.classList.add("square");
+    square.className = "square";
+
+    /* ✅ INLINE default background (CRITICAL for Cypress) */
+    square.style.backgroundColor = "rgb(29, 29, 29)";
 
     square.addEventListener("mouseover", () => {
         const color = colors[Math.floor(Math.random() * colors.length)];
@@ -19,7 +22,7 @@ for (let i = 0; i < SQUARES; i++) {
 
         setTimeout(() => {
             square.style.backgroundColor = "rgb(29, 29, 29)";
-        }, 2000);
+        }, 1000);
     });
 
     container.appendChild(square);
